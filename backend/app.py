@@ -28,7 +28,7 @@ except ImportError:
 
 app = Flask(__name__)
 # Configuración CORS
-CORS(app, resources={r"/*": {"origins": "*"}}, allow_headers=["Content-Type", "skip_zrok_interstitial"])
+CORS(app, resources={r"/*": {"origins": "*"}}, allow_headers="*")
 
 # Cargar configuración de DB (Heterogénea: MySQL por defecto, PostgreSQL para cotizaciones/órdenes)
 app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv('DATABASE_MYSQL', 'mysql+pymysql://LuisFuturo01:LuisFuturo01_2025@localhost/zequicotizador')
