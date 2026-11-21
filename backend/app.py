@@ -31,9 +31,9 @@ app = Flask(__name__)
 CORS(app, resources={r"/*": {"origins": "*"}}, allow_headers="*")
 
 # Cargar configuración de DB (Heterogénea: MySQL por defecto, PostgreSQL para cotizaciones/órdenes)
-app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv('DATABASE_MYSQL', 'mysql+pymysql://LuisFuturo01:LuisFuturo01_2025@localhost/zequicotizador')
+app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv('DATABASE_MYSQL', 'mysql+pymysql://root:@localhost/zequicotizador')
 app.config['SQLALCHEMY_BINDS'] = {
-    'postgresql': os.getenv('DATABASE_POSTGRESQL', 'postgresql://postgres:LuisFuturo01_2025@localhost:5433/zequicotizador_postgre')
+    'postgresql': os.getenv('DATABASE_POSTGRESQL', 'postgresql://postgres:@localhost:5433/zequicotizador_postgre')
 }
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
